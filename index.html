@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hello chon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fdeff2 0%, #ffe6f0 40%, #ffe0f0 100%);
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "🌸🍀✨🐻‍❄️🍭";
+            position: absolute;
+            font-size: 70px;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            opacity: 0.1;
+            pointer-events: none;
+            transform: rotate(-5deg);
+            white-space: nowrap;
+            letter-spacing: 30px;
+        }
+
+        .app-wrapper {
+            width: 800px;
+            max-width: 95vw;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 20px 40px rgba(245, 150, 180, 0.3), 0 8px 20px rgba(255, 200, 220, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+            border: 2px solid #ffffff88;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ice-button {
+            position: absolute;
+            top: 1150px;          /* canh chỉnh để nằm lọp vào phần header/ảnh trái */
+            left: 700px;
+            background: #d8f0ffdd;
+            backdrop-filter: blur(6px);
+            border: 3px solid white;
+            border-radius: 50px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 6px 0 #87b3c9, 0 8px 15px #b3dff080;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            z-index: 40;
+            transform: rotate(-3deg);
+        }
+
+        .ice-button:hover {
+            transform: rotate(0deg) scale(1.08);
+            background: #c3ecff;
+            box-shadow: 0 8px 0 #6f9eb6;
+        }
+
+        .ice-button:active {
+            transform: translateY(5px) rotate(0deg);
+            box-shadow: 0 3px 0 #6f9eb6;
+        }
+
+        .secret-message {
+            position: absolute;
+            top: 170px;         
+            left: 20px;
+            background: #fffffffa;
+            backdrop-filter: blur(8px);
+            border: 4px solid #ffd2e0;
+            border-radius: 40px 40px 40px 8px;
+            padding: 22px 30px;
+            max-width: 1500px;
+            box-shadow: 0 14px 0 #cba2b4, 0 20px 25px #ffb7cbaa;
+            z-index: 45;
+            transform: scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            transform-origin: top left;
+        }
+
+        .secret-message.show {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .secret-message .tiny-head {
+            font-size: 1.3rem;
+            background: #ffe0ed;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 30px;
+            color: #964f6b;
+            border: 2px dashed #ffa5c0;
+            margin-bottom: 12px;
+        }
+
+        .secret-message .main-secret {
+            font-size: 1.0rem;
+            color: #3b2932;
+            line-height: 1.5;
+            font-weight: 500;
+            word-break: break-word;
+            background: #fff2f7;
+            padding: 16px 12px;
+            border-radius: 28px;
+            border: 2px solid white;
+        }
+
+        .secret-message .secret-sticker {
+            font-size: 3rem;
+            text-align: right;
+            margin-top: 8px;
+            opacity: 0.7;
+        }
+
+        // phần còn lại giữ nguyên 
+        .header-area {
+            background: #ffb7c9cc;
+            padding: 20px 28px;
+            border-bottom: 3px dashed #ffa5b9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .greeting-box {
+            font-size: 1.9rem;
+            font-weight: 600;
+            background: #ffffffd9;
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: #c06a8b;
+            box-shadow: 0 6px 0 #f8a5b3;
+            border: 2px solid white;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(4px);
+        }
+
+        .greeting-box span {
+            font-size: 2.2rem;
+            line-height: 1;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 14px;
+            background: #ffe5ecdd;
+            padding: 10px 24px;
+            border-radius: 60px;
+            border: 2px solid #ffb8c9;
+            box-shadow: 0 4px 0 #db94a8;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #a5516c;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-shadow: 0 1px 2px white;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn:hover {
+            background: #ffdae6;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 0 #d47a97;
+        }
+
+        .nav-btn.active {
+            background: #ffacc4;
+            color: white;
+            text-shadow: 0 2px 0 #b15d7a;
+            box-shadow: 0 5px 0 #b15d7a;
+            transform: translateY(-2px);
+        }
+
+        .page-container {
+            position: relative;
+            min-height: 380px;
+            padding: 30px 24px 40px;
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .page.active-page {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+            animation: gentlePop 0.4s forwards;
+        }
+
+        @keyframes gentlePop {
+            0% { opacity: 0; transform: scale(0.96); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .message-card {
+            background: #fff0f5f0;
+            border-radius: 48px 48px 48px 12px;
+            padding: 32px 30px;
+            box-shadow: 0 16px 0 #fbb0c0, 0 20px 30px #ffc1d0a0;
+            border: 3px solid white;
+            text-align: center;
+            max-width: 550px;
+            margin: 0 auto 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .tiny-message {
+            font-size: 1.7rem;
+            color: #ad5d7a;
+            margin-bottom: 16px;
+            font-weight: 500;
+            background: #ffeef4;
+            display: inline-block;
+            padding: 6px 22px;
+            border-radius: 50px;
+            border: 2px dashed #fbaac3;
+        }
+
+        .main-message {
+            font-size: 2.4rem;
+            color: #632c42;
+            margin: 20px 0 10px;
+            line-height: 1.4;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .image-placeholder {
+            width: 240px;
+            height: 240px;
+            margin: 20px auto;
+            border-radius: 130px 130px 40px 130px;
+            background: #ffe2eb;
+            box-shadow: 0 14px 0 #df96af, inset 0 -8px 0 #fec7d6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            border: 5px solid white;
+            transition: all 0.2s;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0); }
+        }
+
+        .rotating-message {
+            font-size: 1.9rem;
+            background: #ffe6c9;
+            padding: 16px 20px;
+            border-radius: 100px;
+            border: 3px solid #f596b3;
+            color: #834e64;
+            margin: 10px 0;
+            box-shadow: 0 6px 0 #e3a3b7;
+        }
+
+        .music-start-area {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 10px;
+        }
+
+        .start-button {
+            background: #fec9d9;
+            border: 4px solid white;
+            font-size: 1.7rem;
+            padding: 12px 45px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #7e4a60;
+            box-shadow: 0 10px 0 #b37b8f, 0 4px 20px #ffb8c9;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 2px;
+        }
+
+        .start-button:active {
+            transform: translateY(6px);
+            box-shadow: 0 4px 0 #b37b8f;
+        }
+
+        .start-button:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            filter: grayscale(0.4);
+        }
+
+        .music-note {
+            font-size: 2.2rem;
+        }
+
+        .footer {
+            background: #ffc1d1cc;
+            padding: 12px 20px;
+            text-align: center;
+            color: #552c3b;
+            border-top: 3px dotted white;
+            font-size: 1.2rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: gold;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.7;
+            filter: blur(2px);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="ice-button" id="iceCubeBtn">🧊</div>
+    
+    <!-- nhắn ở đây đi sơn -->
+    <div id="secretMessageBox" class="secret-message">
+        <div class="tiny-head">🧊</div>
+        <div class="main-secret">
+            “  t muốn xin lỗi m rất nhiều về những việc đã xảy ra vừa qua. t không để ý rằng từ sau tết, m bị stress và khác với chôn vui vẻ, ling gang guli guli hồi trước mà t thấy. m có vẻ mệt mỏi hơn, cố gắng hơn trong công việc nhưng có vẻ mọi thứ không theo ý m. ( thú thật là đôi khi, t còn thấy m giống anh Hiệp). đáng ra lúc đó, t nên tìm cách an ủi, dành thời gian nhiều hơn cho m để m cảm thấy tốt hơn.
+nhưng t đã không làm được, thậm chí còn để cho m tức giận hơn
+buổi tối hôm đó, t tìm cách để làm m cảm thấy vui hơn, nhưng có vẻ nó đã phản tác dụng, và làm m thậm chí còn tức giận hơn. t còn không để ý mà chơi val mà không rủ m, hay rep tin nhắn m chậm
+những hành động mà t làm, dù m có chấp nhận bỏ qua hay không, nhưng đối với t đó là trọng tội, vì làm m – người bạn thân thiết của t cảm thấy tức giận và thất vọng
+t thật sự hối lỗi về những việc vừa qua, và giờ t đang tìm cách để hòa giải và giúp m cảm thấy tốt hơn
+khi đọc những dòng này, dù hiện tại t có còn là bạn của m hay không, hay m ghét t hay không
+t chỉ mong rằng sau này, m có một cuộc sống vui vẻ, hạnh phúc, và có nhiều người bạn tốt quanh m. mong rằng mỗi lúc t thấy m thì m luôn cười, chứ không phải là con người stress vì công việc và thức đến 2-3h sáng, tổn hại đấn sức khỏe chỉ vì đống bài tập vẽ
+( đây chỉ là ý kiến cá nhân của t, mặc dù t nghĩ là m còn nhiều người bạn khác, nhưng cái hôm m làm culi trên trường đại học, t thấy tội cho m khi một mình m ngồi trong phòng trống trơn. t đã nghĩ m có thể rủ ai đó cùng sang bên phòng và chơi, nhưng có vẻ như m không ưa người hà nội. thật sự lúc đó t nhìn m thấy tội lắm, mà không dám nói ra)”
+        </div>
+        <div class="secret-sticker">❄️🐻‍❄️❄️</div>
+    </div>
+
+    <div class="header-area">
+        <div class="greeting-box">
+            <span>🐰</span> Helo chôn bminh sẽ cố an ủi chôn!!!! <span>🌸</span>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn active" data-page="1">🍒 Lời nhắn của Yen</button>
+            <button class="nav-btn" data-page="2">🍬 Lời nhắn của thg chó Sơn</button>
+            <button class="nav-btn" data-page="3">🍰 10 câu joke hài vỡ bụng</button>
+        </div>
+    </div>
+
+    <div class="page-container">
+        <div id="page1" class="page active-page">
+            <div class="message-card">
+                <div class="tiny-message">🌸 Yến gửi Chôn 🌸</div>
+                <div class="main-message">“Heloo chôn, là mình đây mấy hnay mình để ý chôn buồn lắm, bminh ở đây để bảo chôn là ko sao hết, bminh vẫn luôn là bạn của chôn nhé. Học nhanh thôii rồi chơi game chôn ơi mình chưa chơi poppy playtime cho chôn xem nữa cơ mà. Vui lên đấy nhé!!!”</div>
+                <div style="font-size: 2rem; margin-top: 20px">🍀🧡🍀</div>
+            </div>
+        </div>
+
+        <!-- con mẹ m-->
+        <div id="page2" class="page">
+            <div class="message-card">
+                <div class="tiny-message">🍬 sơn gửi Chôn 🍬</div>
+                <div class="main-message">“ a he nhon xê ô, đây là t, thằng sv gây ra tất cả những việc này. t muốn xin lỗi m vì đã để m phải thất vọng và khóc. nên t muốn sửa sai và giúp m cảm thấy tốt hơn. cần giúp gì thì cứ bảo t nha, vít, ekulele với mọi người nhớ m lắm, có gì nhanh nhanh come back sivi để val với ae cho vui. đừng buồn nữa nghen ”</div>
+                <div style="font-size: 2rem; margin-top: 20px">✨🍭✨</div>
+            </div>
+        </div>
+
+        <div id="page3" class="page">
+            <div class="message-card" style="padding-bottom: 20px;">
+                <div class="tiny-message">4 câu joke hài vỡ bụng</div>
+                <div class="image-placeholder" id="rotatingImage">🐻‍❄️</div>
+                <div class="rotating-message" id="rotatingMessage">Đợi xíu...</div>
+                <div style="margin-top: 12px; font-size: 1.2rem"> 10s 1 câu joke</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="music-start-area">
+        <button class="start-button" id="startMusicBtn">
+            <span class="music-note">🎵</span> Nhạc này chắc chôn thích <span class="music-note">🎶</span>
+        </button>
+    </div>
+
+    <div class="footer">
+        ✨ bọn mình chúc chôn vuii, nhấn trên trái để xem của từng người nha ✨
+    </div>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="nhac.mp3" type="audio/mp3">
+</audio>
+
+<script>
+(function() {
+    const pages = {
+        1: document.getElementById('page1'),
+        2: document.getElementById('page2'),
+        3: document.getElementById('page3')
+    };
+    const navBtns = document.querySelectorAll('.nav-btn');
+    
+    function setActivePage(pageNumber) {
+        Object.values(pages).forEach(p => {
+            if (p) p.classList.remove('active-page');
+        });
+        
+        if (pages[pageNumber]) {
+            pages[pageNumber].classList.add('active-page');
+        }
+        
+        navBtns.forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        const activeBtn = document.querySelector(`.nav-btn[data-page="${pageNumber}"]`);
+        if (activeBtn) {
+            activeBtn.classList.add('active');
+        }
+        
+        for (let i = 0; i < 3; i++) {
+            setTimeout(() => createSparkle(), i * 100);
+        }
+    }
+
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const pageNum = this.getAttribute('data-page');
+            if (pageNum) {
+                setActivePage(parseInt(pageNum));
+            }
+        });
+    });
+
+    const music = document.getElementById('bgMusic');
+    const startBtn = document.getElementById('startMusicBtn');
+    let musicStarted = false;
+
+    function playCuteMelody() {
+        try {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            const now = audioCtx.currentTime;
+            
+            const osc1 = audioCtx.createOscillator();
+            const gain1 = audioCtx.createGain();
+            osc1.type = 'sine';
+            osc1.frequency.value = 880; // A5
+            gain1.gain.setValueAtTime(0.15, now);
+            gain1.gain.exponentialRampToValueAtTime(0.01, now + 1);
+            osc1.connect(gain1).connect(audioCtx.destination);
+            osc1.start(now);
+            osc1.stop(now + 1);
+
+            const osc2 = audioCtx.createOscillator();
+            const gain2 = audioCtx.createGain();
+            osc2.type = 'triangle';
+            osc2.frequency.value = 1320; // E6
+            gain2.gain.setValueAtTime(0.15, now + 0.2);
+            gain2.gain.exponentialRampToValueAtTime(0.01, now + 1.2);
+            osc2.connect(gain2).connect(audioCtx.destination);
+            osc2.start(now + 0.2);
+            osc2.stop(now + 1.2);
+
+            const osc3 = audioCtx.createOscillator();
+            const gain3 = audioCtx.createGain();
+            osc3.type = 'sine';
+            osc3.frequency.value = 1760; // A6
+            gain3.gain.setValueAtTime(0.1, now + 0.4);
+            gain3.gain.exponentialRampToValueAtTime(0.01, now + 1.4);
+            osc3.connect(gain3).connect(audioCtx.destination);
+            osc3.start(now + 0.4);
+            osc3.stop(now + 1.4);
+
+        } catch (e) {
+            console.log("hư bố file r 🙁");
+        }
+    }
+
+    startBtn.addEventListener('click', function() {
+        if (!musicStarted) {
+            musicStarted = true;
+            
+            music.play().catch(e => console.log("kkk ko hay a"));
+            
+            playCuteMelody();
+            
+            this.innerHTML = '<span class="music-note">🎵</span> Đang phát đèo ta run <span class="music-note">🎵</span>';
+            this.disabled = true;
+            
+            alert('Hay ko chônn');
+        }
+    });
+
+    const imageEl = document.getElementById('rotatingImage');
+    const messageEl = document.getElementById('rotatingMessage');
+
+    const contents = [
+        { img: "🐣", msg: "Đố chôn vì sao Thị sợ nhà vệ sinh, vì qua điểm cực tiểu đồ Thị bay lên" },
+        { img: "🦊", msg: "Đố chôn trà gì truyền thống, tràditional" },
+        { img: "🐼", msg: "Đố chôn vì sao sơn ngu, đcm thg chó sơn m làm chôn buồn" },
+        { img: "🐧", msg: "Đố chôn bao giờ sơn ngu trả nợ cho chôn " },
+        { img: "🤬", msg: "THẰNG CHÓ SƠN AI CHO M XOÁ JOKE CỦA T " },
+
+    ];
+
+    let currentIndex = 0;
+
+    function updatePage3Content() {
+        if (!imageEl || !messageEl) return;
+        const item = contents[currentIndex % contents.length];
+        imageEl.textContent = item.img;
+        messageEl.textContent = item.msg;
+        currentIndex = (currentIndex + 1) % contents.length;
+        createSparkle();
+    }
+
+    updatePage3Content();
+
+    setInterval(updatePage3Content, 10000);
+
+    function createSparkle() {
+        const container = document.querySelector('.page-container');
+        if (!container) return;
+        
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        
+        const rect = container.getBoundingClientRect();
+        const x = Math.random() * (rect.width - 50) + 20;
+        const y = Math.random() * (rect.height - 50) + 20;
+        
+        sparkle.style.left = x + 'px';
+        sparkle.style.top = y + 'px';
+        sparkle.style.background = `hsl(${Math.random() * 60 + 300}, 80%, 75%)`;
+        
+        container.style.position = 'relative';
+        container.appendChild(sparkle);
+        
+        setTimeout(() => sparkle.remove(), 800);
+    }
+
+    window.addEventListener('load', () => {
+        createSparkle();
+        setTimeout(createSparkle, 300);
+        setTimeout(createSparkle, 600);
+    });
+
+    const iceBtn = document.getElementById('iceCubeBtn');
+    const secretBox = document.getElementById('secretMessageBox');
+
+    iceBtn.addEventListener('click', function(e) {
+        e.stopPropagation(); 
+        secretBox.classList.toggle('show');
+        createSparkle();
+        setTimeout(() => createSparkle(), 120);
+        setTimeout(() => createSparkle(), 240);
+        
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!iceBtn.contains(e.target) && !secretBox.contains(e.target)) {
+            secretBox.classList.remove('show');
+        }
+    });
+
+    secretBox.addEventListener('click', function(e) {
+        e.stopPropagation(); 
+    });
+
+})();
+</script>
+</body>
+</html>
